@@ -16,6 +16,7 @@ import CommitteeIcon from "../components/CommitteeIcon";
 import MenuCard from "../components/MenuCard";
 import ConferenceService from "../services/ConferenceService";
 import AuthService from "../services/AuthService";
+import { IS_RMOTION } from "../releaseChannel";
 import demoConferences from "../data/demoConferences";
 
 const isDemoHost = window.location.hostname === "demo.motionmun.com";
@@ -104,9 +105,15 @@ export default function HomePage() {
               {user ? (user.email ?? "Signed In") : "Signed Out"}
             </span>
 
-            <span className="border border-[var(--app-border)] bg-[var(--app-chip)] px-3 py-2 text-xs uppercase tracking-[0.2em] text-[var(--app-text-muted)]">
-              Alpha
-            </span>
+            {IS_RMOTION ? (
+              <span className="border border-[var(--app-border)] bg-[var(--app-chip)] px-3 py-2 text-xs tracking-[0.2em] text-[var(--app-text-muted)]">
+                rMOTION
+              </span>
+            ) : (
+              <span className="border border-[var(--app-border)] bg-[var(--app-chip)] px-3 py-2 text-xs uppercase tracking-[0.2em] text-[var(--app-text-muted)]">
+                Alpha
+              </span>
+            )}
           </div>
 
         </header>
@@ -247,7 +254,7 @@ export default function HomePage() {
         <footer className="mt-8 flex items-center justify-between border-t border-[var(--app-border)] pt-6 text-sm text-[var(--app-text-faint)]">
 
           <span>
-            Motion Alpha
+            {IS_RMOTION ? "rMOTION" : "Motion Alpha"}
           </span>
 
           {isDemoHost && (

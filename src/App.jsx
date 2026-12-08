@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 
+import { IS_RMOTION } from "./releaseChannel";
 import { APP_HOSTS, DEMO_HOSTS, DEBUG_HOSTS, DELEGATE_HOSTS, MARKETING_HOSTS, isLocalDevHost } from "./hosts";
 import LandingPage from "./pages/LandingPage";
 import TeamPage from "./pages/TeamPage";
@@ -88,21 +89,6 @@ function DemoBanner() {
   );
 }
 
-// rMotion, the nightly channel: its own Vercel and Firebase projects, built
-// with VITE_RELEASE_CHANNEL=nightly. Public on purpose (anyone can watch work
-// in progress), so it serves every route on any host with no OwnerGate.
-const IS_NIGHTLY = import.meta.env.VITE_RELEASE_CHANNEL === "nightly";
-
-// Same fixed-overlay reasoning as DemoBanner above, but hung from the top
-// centre, since the top-right corner holds the pages' own status chips.
-function NightlyBadge() {
-  return (
-    <div className="pointer-events-none fixed left-1/2 top-0 z-[999] -translate-x-1/2 border border-t-0 border-white/15 bg-black/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur-sm">
-      Nightly
-    </div>
-  );
-}
-
 // Same fixed-overlay reasoning as DemoBanner above (SessionPage's h-screen
 // layout leaves no room for an in-flow footer), anchored to the bottom edge
 // instead of a corner so it reads as a persistent disclaimer rather than a
@@ -182,14 +168,8 @@ function AllRoutes() {
 export default function App() {
   const hostname = window.location.hostname;
 
-  if (IS_NIGHTLY) {
-    return (
-      <>
-        <NightlyBadge />
-        <AllRoutes />
-      </>
-    );
-  }
+  // rMotion serves every route on any host with no OwnerGate (see releaseChannel.js).
+  if (IS_RMOTION) return <AllRoutes />;
   if (APP_HOSTS.includes(hostname)) return <OwnerGate><AppRoutes /></OwnerGate>;
   if (DEMO_HOSTS.includes(hostname)) return <DemoRoutes />;
   if (DEBUG_HOSTS.includes(hostname)) return <OwnerGate><DebugRoutes /></OwnerGate>;
